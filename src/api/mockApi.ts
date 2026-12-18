@@ -16,10 +16,10 @@ const projects: Project[] = [
     { id: 'p5', name: 'Analytics Dashboard', description: 'Internal dashboard for product usage metrics.', status: 'active', ownerName: 'Youssef Adel', startDate: '2026-08-20', dueDate: '2027-03-31' },
 ]; 
 
-function simulate<T>(fn: () => T): Promise<T> { 
+function simulate<T>(fn: () => T, allowNetworkFailure = true): Promise<T> {
     return new Promise((resolve, reject) => { 
         setTimeout(() => { 
-            if (Math.random() < FAILURE_RATE) { 
+            if (allowNetworkFailure && Math.random() < FAILURE_RATE) {
                 reject(new Error('Network error: please try again.')); 
                 return; 
             } 
@@ -37,7 +37,7 @@ export function login(username: string): Promise<User> {
         const user = users.find((u) => u.username === username.trim().toLowerCase()); 
         if (!user) throw new Error('Unknown username.'); 
         return { ...user }; 
-    }); 
+    }, false);
 } 
 
 export function fetchProjects(): Promise<Project[]> { 
