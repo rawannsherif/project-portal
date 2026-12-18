@@ -1,4 +1,4 @@
-import { fetchProjects } from '../api/mockApi';
+import { getProjects } from '../api/projectsService';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { withLoading } from '../hoc/withLoading';
 import { useRequest } from '../hooks/useRequest';
@@ -20,7 +20,7 @@ function ProjectCounts({ projects }: { projects: Project[] }) {
 const LoadingProjectCounts = withLoading(ProjectCounts);
 
 export function OverviewPage() {
-  const { state, retry } = useRequest(fetchProjects);
+  const { state, retry } = useRequest(getProjects);
   return (
     <>
       <h1>Overview</h1>

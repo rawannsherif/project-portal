@@ -1,10 +1,11 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchProjects } from '../api/mockApi';
+import { getProjects } from '../api/projectsService';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { useSettings } from '../context/SettingsContext';
 import { withLoading } from '../hoc/withLoading';
 import { useRequest } from '../hooks/useRequest';
 import type { Project } from '../types';
+import { useMemo } from 'react';
 
 interface ProjectListProps {
   projects: Project[];
@@ -26,10 +27,12 @@ function ProjectList({ projects }: ProjectListProps) {
     }, { replace: true });
   }
 
-  const filteredProjects = projects.filter((project) =>
-    (!status || project.status === status)
-    && project.name.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const filteredProjects = useMemo(() => {
+    return projects.filter((project) =>
+      (!status || project.status === status)
+      && project.name.toLowerCase().includes(query.trim().toLowerCase())
+    );
+  }, [projects, status, query]);
 
   return (
     <>
@@ -65,7 +68,7 @@ function ProjectList({ projects }: ProjectListProps) {
 const LoadingProjectList = withLoading(ProjectList);
 
 export function ProjectsPage() {
-  const { state, retry } = useRequest(fetchProjects);
+  const { state, retry } = useRequest(getProjects);
 
   return (
     <>
