@@ -41,7 +41,7 @@ describe('Project portal routing', () => {
   });
 
   it('denies settings access to a signed-in member', () => {
-    localStorage.setItem('project-portal-user', JSON.stringify({ id: 'u2', username: 'youssef', name: 'Youssef Adel', role: 'member' }));
+    localStorage.setItem('project-portal-session', JSON.stringify({ id: 'u2', username: 'youssef', name: 'Youssef Adel', role: 'member' }));
     renderAt('/dashboard/settings');
     expect(screen.getByText('You do not have access to this page.')).toBeInTheDocument();
   });
