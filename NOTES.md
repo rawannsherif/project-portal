@@ -1,0 +1,7 @@
+1. If HOCs are applied inside the components react will treat it as a different component which can cause unnecessary unmounting and remounting with loss of local state and repeated execution. So I applied the HOCs outside the components to maintain their own identity when rendering.
+
+2. I used a generic type P to represent the original props of teh wrapped component and extended the wrapper's props with an aditional isLoading property.
+
+3. When a signed-out user tries to access a protected route, withAuth uses useLocation to retrieve the requested URL and passes it through the navigation state while redirecting the user to the login page. After a successful login, the authentication context updates the user state, and the login page retrieves the original URL from the navigation state and redirects the user back to it, including any query parameters. If there is no previously requested page, the user is redirected to the dashboard by default. I also use replace to avoid leaving the login page in the browser's navigation history after the redirect.
+
+4. I would improve how API requests are managed by introducing background revalidation mechanism. Since the projects API has latency, I would reuse previously fetched data while refreshing it in the background when necessary.
